@@ -49,7 +49,7 @@ const T=[['White','squares','#e4e3e1',{panel:'#f1eff2',slot:'#55565a',cur:'#10b3
 const COL=[['cur','Cursor and highlights'],['bg','Background'],['panel','Icon panel'],['frame','Icon frames'],['fold','Folders'],['slot','Empty slots'],['open','Open bar'],['openT','Open bar text'],['tab','Corner tabs and top bar'],['tabT','Corner symbols and text'],['lab','Name label'],['labT','Name label text']];
 
 // One screen holds two halves: the preview (TW units wide, HT tall) and the icons (320 wide, HB tall). fitScreen() works out both for any screen
-let HT=225,HB=320*1080/1240,TW=400,TRAY=197,FTRAY=164,TL=false,STK=false,TCH=true,SYS=false,HX=200,HY=90,IN={t:0,b:0,l:0,r:0},BU=320,LAY='top',SHP='tall',SLM=false,FUL=false,RK='',TBK=1,RG=null,FK=1,NT=new Set(),SN=null;const LIME='#c6ff00',VIO='#713bff',now_=()=>performance.now();
+let HT=225,HB=320*1080/1240,TW=400,TRAY=197,FTRAY=164,TL=false,STK=false,TCH=true,SYS=false,HX=200,HY=90,IN={t:0,b:0,l:0,r:0},BU=320,LAY='top',SHP='tall',SLM=false,FUL=false,RK='',RDEF=0,TBK=1,RG=null,FK=1,NT=new Set(),SN=null;const LIME='#c6ff00',VIO='#713bff',now_=()=>performance.now();
 // Which screen this window is. '' is the preview, where one page shows both. In the app each screen is its own window:
 // the bottom one runs the menu, the top one mirrors it. 'one' is the app on a device with a single screen.
 const MODE=self.Thor?Thor.screen:'',APP=!!MODE,TOPW=MODE==='top',BOTW=MODE==='bot',ONE=MODE==='one',need=k=>k==='bot'||!BOTW,ok=()=>(BOTW||A)&&B;
@@ -208,8 +208,9 @@ function fitScreen(){if(!ONE)return false;const W=Math.max(200,scrW()*FK-IN.l-IN
  HT=TW*th/tw;TBK=SLM?1:cl(1.45*TW/tw,1,1.4);HB=BU*bh/bw;TRAY=HB-81.7;FTRAY=HB-114.7;TL=HB>380;HX=TW/2;HY=SLM?HT-110:90+(HT-225)/2;RG={W,H,top:[tx,ty,tw,th],bot:[bx,by,bw,bh]};
  for(const[k,v]of Object.entries({tx:IN.l+tx,ty:IN.t+ty,tw,th,bx:IN.l+bx,by:IN.t+by,bw,bh}))S.setProperty('--'+k,v+'px');S.setProperty('--hy',HY);S.setProperty('--tc',BU>=400?HB<270?6:4:3);const m=$('mini');if(m){const z=Math.min(540/HB,620/BU);m.height=Math.round(HB*z);m.width=Math.round(BU*z)}
  // each layout remembers its own number of rows, and starts with icons of a good size
- RK=SHP+'-'+LAY;const want=LAY==='show'?125:SHP==='tall'&&small?78:STK?92:H<450?96:112;s.rows=cl(s.rw[RK]||Math.round(((TRAY-22)*bw/BU+10)/want),1,maxRows());
- return[TW,HT,HB,BU,LAY].join()!==was?(RK!==rk0?2:1):0}
+ RK=SHP+'-'+LAY;const want=LAY==='show'?125:SHP==='tall'&&small?78:STK?92:H<450?96:112;const rows0=s.rows;RDEF=cl(Math.round(((TRAY-22)*bw/BU+10)/want),1,maxRows());s.rows=cl(s.rw[RK]||RDEF,1,maxRows()); // only rows you chose yourself are kept: halfway through unfolding, the screen has other sizes for a moment
+ 
+ return[TW,HT,HB,BU,LAY].join()!==was||s.rows!==rows0?(RK!==rk0?2:1):0}
 // the screen turned or changed size. Turning back gives the layout back exactly as it was, unless something was moved in between
 let newT=0;function relay(){const o={r:s.rows,l:null},tl=RK,before=pack(slots),k=fitScreen();if(!k)return false;if(edw)edEnd(0);if(k===2){const back=SN&&SN.tl===RK&&SN.after===JSON.stringify(before)?SN:null;o.b=JSON.stringify(before);if(back){const seen=new Set(hid),d=dir&&slots.indexOf(dir);dir=null;slots=pad(unpack(back.l,seen),24);gridR=back.r;rescue()}else dir=null;build('grid');SN={tl,l:before,r:o.r,after:JSON.stringify(pack(slots))}}
  if(A){A.units=TW;A.W=0}if(B){B.units=BU;B.W=0}look(false);walls();measure();build('grid');shown='';show();aim(true);ver++;wake();
@@ -217,7 +218,7 @@ let newT=0;function relay(){const o={r:s.rows,l:null},tl=RK,before=pack(slots),k
  clearTimeout(newT);newT=setTimeout(()=>{if(asleep||document.hidden)return;for(const k of['top','bot'])if(!(k==='top'&&run_.top))restart(k);lookSoon()},450);lookSoon();return true}
 let s=clean(store.get('set'));fitScreen();{const m=store.get('menu');if(m&&m.r>=1&&m.r<=9)gridR=m.r;if(m&&Array.isArray(m.slots)){const seen=new Set();hid=(Array.isArray(m.hid)?m.hid:[]).filter(i=>APPS[i]&&i!=='settings');hid.forEach(i=>seen.add(i));slots=pad(unpack(m.slots,seen),24)}LOG=(Array.isArray(store.get('log'))?store.get('log'):[]).filter(e=>e&&typeof e.m==='string').slice(0,40);fresh_=!!m;const n=rescue();fit();if(APP&&Object.keys(APPS).length<2)appsLate=true;if(m&&n)log(APP?`${n} new app${n>1?'s':''} on the menu`:`Put back ${n} missing app${n>1?'s':''}`);fresh_=false}
 if(clean.bad){log(`Fixed ${clean.bad} damaged setting${clean.bad>1?'s':''}`,1);}if(cutShort)log('A check-up was cut short, so your settings and layout were put back',1);
-let keepT;const keep=()=>{sver++;if(ONE&&RK)s.rw={...s.rw,[RK]:s.rows};if(TOPW||dry)return;clearTimeout(keepT);keepT=setTimeout(()=>{if(!store.set('set',s))toast('Those pictures are too big to remember after a restart.')},250)};
+let keepT;const keep=()=>{sver++;if(ONE&&RK&&(s.rows!==RDEF||s.rw[RK]))s.rw={...s.rw,[RK]:s.rows};if(TOPW||dry)return;clearTimeout(keepT);keepT=setTimeout(()=>{if(!store.set('set',s))toast('Those pictures are too big to remember after a restart.')},250)};
 const run_={top:null,bot:null};                                         // apps that are open right now
 let owner='menu',asleep=false;                                          // who the buttons are going to
 const TOPROW=()=>s.qk?['gear',0,1,2,3,4,5,'big','small']:['gear','big','small'];

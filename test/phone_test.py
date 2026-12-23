@@ -138,11 +138,6 @@ check('A opens an app or folder', until(lambda: PKG not in front() or state().ge
 time.sleep(1); key(HOME); until(lambda: PKG in front(), 20); time.sleep(1); key(HOME); time.sleep(1.5)
 key(Y); check('Y opens the controls', until(lambda: state().get('sheet'), 12), state()); time.sleep(1.2); shot('08-controls'); key(B)
 time.sleep(1); shot('09-handheld-end')
-
-# ---- an unfolded phone, nearly square
-sh('wm size 1726x2156'); sh('wm density 400'); time.sleep(5); key(HOME)
-check('an unfolded phone gets the preview on top', until(lambda: state().get('shp') == 'square' and state().get('lay') == 'top', 40), state())
-time.sleep(5); shot('09-unfolded')
 sh('wm size reset'); sh('wm density reset'); time.sleep(6); key(HOME)
 check('back to the tall layout', until(lambda: state().get('stack') is True, 40), state()); time.sleep(4); shot('10-phone-again')
 
@@ -185,6 +180,15 @@ for i in range(3):
     sh('wm size reset'); until(lambda: state().get('stack') is True, 20)
     settled(f'13-upright-{i}', f'whole after turning back, {i + 1}')
     check(f'the menu starts below the camera hole, {i + 1}', strip(f'13-upright-{i}') > 90, strip(f'13-upright-{i}'))
+# ---- an unfolded phone, nearly square, and folded again
+for i in range(2):
+    sh('wm size 1726x2156'); sh('wm density 400')
+    check(f'an unfolded phone gets the preview on top, {i + 1}', until(lambda: state().get('shp') == 'square' and state().get('lay') == 'top', 40), state())
+    settled(f'14-unfolded-{i}', f'whole after unfolding, {i + 1}')
+    check(f'icons have a good size after unfolding, {i + 1}', 3 <= state().get('rows', 0) <= 5, state())
+    sh('wm size reset'); sh('wm density reset'); until(lambda: state().get('shp') == 'tall', 20)
+    settled(f'15-folded-{i}', f'whole after folding, {i + 1}')
+    check(f'icons have a good size after folding, {i + 1}', 5 <= state().get('rows', 0) <= 7, state())
 print('\n'.join(log().splitlines()[-25:])[:3500])
 
 sh(f'monkey -p {PKG} --pct-syskeys 0 --throttle 30 -s 7 1500', t=200); key(HOME); time.sleep(3)
