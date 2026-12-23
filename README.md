@@ -14,6 +14,9 @@ To go back: Android Settings, Apps, Default apps, Home app.
 
 ## It fits the screen
 
+- **Layouts:** Settings, Layout. Preview on top, Preview below, Icons right, Icons left, Showcase, Slim bar and Icons only, or
+  Automatic. Tall, square (unfolded) and wide screens each remember their own, with their own number of rows.
+- **Optimization** (the bolt on the bar) holds everything still so a game gets the power. It turns on by itself while a game is open.
 - **Upright phones:** the preview on top, a tall grid of icons below, room left for the camera hole.
 - **Handhelds, tablets and sideways phones:** the preview beside the icons, on the side you like.
 - Turning it re-lays everything, and turning it back puts your layout back.

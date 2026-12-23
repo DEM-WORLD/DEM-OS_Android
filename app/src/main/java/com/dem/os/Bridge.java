@@ -139,6 +139,16 @@ final class Bridge {
         Hub.ui.post(() -> Media.control(k));
     }
 
+    // ---- Optimization
+    @JavascriptInterface
+    public void lean(boolean v) { Hub.lean(v); }
+
+    @JavascriptInterface
+    public String power() {
+        android.os.PowerManager p = Hub.app.getSystemService(android.os.PowerManager.class);
+        try { return new JSONObject().put("saver", p.isPowerSaveMode()).put("heat", p.getCurrentThermalStatus()).toString(); } catch (org.json.JSONException e) { return "{}"; }
+    }
+
     // ---- your own games
     @JavascriptInterface
     public String games() {
@@ -294,6 +304,7 @@ final class Bridge {
         Hub.ui.post(() -> {
             switch (what) {
                 case "settings": go(new Intent(Settings.ACTION_SETTINGS)); break;
+                case "saver": go(new Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS)); break;
                 case "home": go(new Intent(Settings.ACTION_HOME_SETTINGS)); break;
                 case "role": if (Hub.isHome()) go(new Intent(Settings.ACTION_HOME_SETTINGS)); else Hub.role(a); break;
                 case "files": files(); break;

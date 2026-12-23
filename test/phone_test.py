@@ -138,6 +138,11 @@ check('A opens an app or folder', until(lambda: PKG not in front() or state().ge
 time.sleep(1); key(HOME); until(lambda: PKG in front(), 20); time.sleep(1); key(HOME); time.sleep(1.5)
 key(Y); check('Y opens the controls', until(lambda: state().get('sheet'), 12), state()); time.sleep(1.2); shot('08-controls'); key(B)
 time.sleep(1); shot('09-handheld-end')
+
+# ---- an unfolded phone, nearly square
+sh('wm size 1726x2156'); sh('wm density 400'); time.sleep(5); key(HOME)
+check('an unfolded phone gets the preview on top', until(lambda: state().get('shp') == 'square' and state().get('lay') == 'top', 40), state())
+time.sleep(5); shot('09-unfolded')
 sh('wm size reset'); sh('wm density reset'); time.sleep(6); key(HOME)
 check('back to the tall layout', until(lambda: state().get('stack') is True, 40), state()); time.sleep(4); shot('10-phone-again')
 

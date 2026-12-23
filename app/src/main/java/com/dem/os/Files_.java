@@ -3,6 +3,7 @@ package com.dem.os;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -13,6 +14,7 @@ import android.graphics.Color;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.util.DisplayMetrics;
 import android.provider.OpenableColumns;
 import android.util.LruCache;
 import android.webkit.WebResourceResponse;
@@ -112,28 +114,62 @@ final class Files_ {
         if (b != null) return b;
         String[] s = id.split("/", 2);
         PackageManager pm = c.getPackageManager();
-        Drawable d = pm.getActivityInfo(new ComponentName(s[0], s[1]), 0).loadUnbadgedIcon(pm);
-        int z = 256;
-        Bitmap m = Bitmap.createBitmap(z, z, Bitmap.Config.ARGB_8888);
-        Canvas v = new Canvas(m);
-        if (d instanceof AdaptiveIconDrawable) {
-            AdaptiveIconDrawable a = (AdaptiveIconDrawable) d;
-            int o = z / 4;                                  // the outer sixth of each side is only there for effects
-            v.drawColor(Color.WHITE);
-            for (Drawable x : new Drawable[]{a.getBackground(), a.getForeground()}) if (x != null) { x.setBounds(-o, -o, z + o, z + o); x.draw(v); }
-        } else {
-            // An older icon has its own shape, so it sits on white with a little room
-            v.drawColor(Color.WHITE);
-            int o = z / 12;
-            d.setBounds(o, o, z - o, z - o);
-            d.draw(v);
+        ActivityInfo info = pm.getActivityInfo(new ComponentName(s[0], s[1]), 0);
+        // Some phones hand out icons they have repainted themselves, at times a white sign on a pale tile. The app's own picture comes first
+        Bitmap m = null;
+        for (int from = 0; from < 2; from++) {
+            Drawable d = null;
+            try { d = from == 0 ? own(pm, info) : info.loadUnbadgedIcon(pm); } catch (Throwable ignored) { }
+            if (d == null) continue;
+            Bitmap n;
+            try { n = paint(d, Color.WHITE); } catch (Throwable e) { continue; }
+            if (!blank(n)) { if (m != null) m.recycle(); m = n; break; }
+            // nothing to see on white: a white sign without a background of its own. On dark it shows
+            n.recycle();
+            if (m == null) try { m = paint(d, 0xFF1B1B1E); } catch (Throwable ignored) { }
         }
+        if (m == null) m = paint(pm.getDefaultActivityIcon(), Color.WHITE);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         m.compress(Bitmap.CompressFormat.PNG, 100, out);
         m.recycle();
         b = out.toByteArray();
         icons.put(id, b);
         return b;
+    }
+
+    /** The icon as it is inside the app itself. */
+    private static Drawable own(PackageManager pm, ActivityInfo i) throws Exception {
+        int r = i.getIconResource();
+        return r == 0 ? null : pm.getResourcesForApplication(i.applicationInfo).getDrawableForDensity(r, DisplayMetrics.DENSITY_XXXHIGH, null);
+    }
+
+    private static Bitmap paint(Drawable d, int behind) {
+        int z = 256;
+        Bitmap m = Bitmap.createBitmap(z, z, Bitmap.Config.ARGB_8888);
+        Canvas v = new Canvas(m);
+        v.drawColor(behind);
+        if (d instanceof AdaptiveIconDrawable) {
+            AdaptiveIconDrawable a = (AdaptiveIconDrawable) d;
+            int o = z / 4;                                  // the outer sixth of each side is only there for effects
+            for (Drawable x : new Drawable[]{a.getBackground(), a.getForeground()}) if (x != null) { x.setBounds(-o, -o, z + o, z + o); x.draw(v); }
+        } else {
+            // An older icon has its own shape, so it sits on a plain square with a little room
+            int o = z / 12;
+            d.setBounds(o, o, z - o, z - o);
+            d.draw(v);
+        }
+        return m;
+    }
+
+    /** Is there next to nothing to see? True when the middle is all pale, but for a speck. */
+    static boolean blank(Bitmap m) {
+        int z = m.getWidth(), n = 0, all = 0;
+        for (int y = z / 6; y < z - z / 6; y += 4) for (int x = z / 6; x < z - z / 6; x += 4) {
+            int p = m.getPixel(x, y);
+            all++;
+            if (Math.min(Color.red(p), Math.min(Color.green(p), Color.blue(p))) < 205) n++;
+        }
+        return n * 100 < all;
     }
 
     static String apps(Context c) {
@@ -152,7 +188,7 @@ final class Files_ {
             ApplicationInfo i = r.activityInfo.applicationInfo;
             CharSequence k = ApplicationInfo.getCategoryTitle(c, i.category);
             boolean game = i.category == ApplicationInfo.CATEGORY_GAME;
-            a.put(new JSONObject().put("i", id).put("n", String.valueOf(r.loadLabel(pm)).trim()).put("d", game ? "Game" : k != null ? k.toString() : "App"));
+            a.put(new JSONObject().put("i", id).put("n", String.valueOf(r.loadLabel(pm)).trim()).put("d", game ? "Game" : k != null ? k.toString() : "App").put("gm", game || Games.plays(i.packageName)));
         } catch (Exception ignored) { }
         Hub.log("apps", a.length() + " found");
         return a.toString();
