@@ -51,6 +51,12 @@ public abstract class ScreenActivity extends Activity {
         super.onCreate(b);
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
+        // the whole screen is the menu's, camera hole and all: it leaves the room itself (see insets)
+        android.view.WindowManager.LayoutParams a = getWindow().getAttributes();
+        a.layoutInDisplayCutoutMode = android.os.Build.VERSION.SDK_INT >= 30
+                ? android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                : android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        getWindow().setAttributes(a);
         setContentView(root);
         root.setOnApplyWindowInsetsListener((v, w) -> { insets(w); return w; });
         turn();
@@ -323,7 +329,8 @@ public abstract class ScreenActivity extends Activity {
         if (cut != null) { l = cut.getSafeInsetLeft(); t = cut.getSafeInsetTop(); r = cut.getSafeInsetRight(); b = cut.getSafeInsetBottom(); }
         if (show) {
             Insets p = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsets(WindowInsets.Type.tappableElement()) : w.getTappableElementInsets();
-            int s = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsets(WindowInsets.Type.statusBars()).top : w.getSystemWindowInsetTop();
+            // the bar's height even while Android says it is away: after a turn it can say so with the bar in plain sight
+            int s = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top : w.getStableInsetTop();
             l = Math.max(l, p.left);
             r = Math.max(r, p.right);
             t = Math.max(t, Math.max(p.top, s));
