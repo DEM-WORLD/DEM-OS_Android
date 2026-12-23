@@ -208,7 +208,7 @@ function fitScreen(){if(!ONE)return false;const W=Math.max(200,scrW()*FK-IN.l-IN
  HT=TW*th/tw;TBK=SLM?1:cl(1.45*TW/tw,1,1.4);HB=BU*bh/bw;TRAY=HB-81.7;FTRAY=HB-114.7;TL=HB>380;HX=TW/2;HY=SLM?HT-110:90+(HT-225)/2;RG={W,H,top:[tx,ty,tw,th],bot:[bx,by,bw,bh]};
  for(const[k,v]of Object.entries({tx:IN.l+tx,ty:IN.t+ty,tw,th,bx:IN.l+bx,by:IN.t+by,bw,bh}))S.setProperty('--'+k,v+'px');S.setProperty('--hy',HY);S.setProperty('--tc',BU>=400?HB<270?6:4:3);const m=$('mini');if(m){const z=Math.min(540/HB,620/BU);m.height=Math.round(HB*z);m.width=Math.round(BU*z)}
  // each layout remembers its own number of rows, and starts with icons of a good size
- RK=SHP+'-'+LAY;const want=LAY==='show'?125:SHP==='tall'&&small?78:STK?92:112;s.rows=cl(s.rw[RK]||Math.round(((TRAY-22)*bw/BU+10)/want),1,maxRows());
+ RK=SHP+'-'+LAY;const want=LAY==='show'?125:SHP==='tall'&&small?78:STK?92:H<450?96:112;s.rows=cl(s.rw[RK]||Math.round(((TRAY-22)*bw/BU+10)/want),1,maxRows());
  return[TW,HT,HB,BU,LAY].join()!==was?(RK!==rk0?2:1):0}
 // the screen turned or changed size. Turning back gives the layout back exactly as it was, unless something was moved in between
 let newT=0;function relay(){const o={r:s.rows,l:null},tl=RK,before=pack(slots),k=fitScreen();if(!k)return false;if(edw)edEnd(0);if(k===2){const back=SN&&SN.tl===RK&&SN.after===JSON.stringify(before)?SN:null;o.b=JSON.stringify(before);if(back){const seen=new Set(hid),d=dir&&slots.indexOf(dir);dir=null;slots=pad(unpack(back.l,seen),24);gridR=back.r;rescue()}else dir=null;build('grid');SN={tl,l:before,r:o.r,after:JSON.stringify(pack(slots))}}
