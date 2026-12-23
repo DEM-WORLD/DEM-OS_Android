@@ -325,15 +325,16 @@ public abstract class ScreenActivity extends Activity {
     private void insets(WindowInsets w) {
         int l = 0, t = 0, r = 0, b = 0;
         boolean show = bars();
+        int said = -1;
         DisplayCutout cut = w.getDisplayCutout();
         if (cut != null) { l = cut.getSafeInsetLeft(); t = cut.getSafeInsetTop(); r = cut.getSafeInsetRight(); b = cut.getSafeInsetBottom(); }
         if (show) {
             Insets p = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsets(WindowInsets.Type.tappableElement()) : w.getTappableElementInsets();
             int s = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top : w.getStableInsetTop();
+            said = s;
             if (s == 0) {                    // after a turn Android can say the bar has no height with the bar in plain sight
                 int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
                 if (id != 0) s = getResources().getDimensionPixelSize(id);
-                Hub.log(mode, "bar height said to be 0, using " + s);
             }
             l = Math.max(l, p.left);
             r = Math.max(r, p.right);
@@ -341,7 +342,10 @@ public abstract class ScreenActivity extends Activity {
             b = Math.max(b, p.bottom);
         }
         float d = getResources().getDisplayMetrics().density;
+        String was = told;
         told = "self.demNative&&demNative({e:'inset',t:" + t / d + ",b:" + b / d + ",l:" + l / d + ",r:" + r / d + ",sys:" + show + "})";
+        if (!told.equals(was))
+            Hub.log(mode, "edges " + l + " " + t + " " + r + " " + b + ", bars " + show + ", bar said " + said + ", hole " + (cut == null ? "none" : cut.getSafeInsetTop() + "") + ", window " + root.getWidth() + "x" + root.getHeight());
         js(told);
     }
 
