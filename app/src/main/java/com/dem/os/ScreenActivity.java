@@ -51,12 +51,6 @@ public abstract class ScreenActivity extends Activity {
         super.onCreate(b);
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
-        // the whole screen is the menu's, camera hole and all: it leaves the room itself (see insets)
-        android.view.WindowManager.LayoutParams a = getWindow().getAttributes();
-        a.layoutInDisplayCutoutMode = android.os.Build.VERSION.SDK_INT >= 30
-                ? android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-                : android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
-        getWindow().setAttributes(a);
         setContentView(root);
         root.setOnApplyWindowInsetsListener((v, w) -> { insets(w); return w; });
         turn();
@@ -325,27 +319,18 @@ public abstract class ScreenActivity extends Activity {
     private void insets(WindowInsets w) {
         int l = 0, t = 0, r = 0, b = 0;
         boolean show = bars();
-        int said = -1;
         DisplayCutout cut = w.getDisplayCutout();
         if (cut != null) { l = cut.getSafeInsetLeft(); t = cut.getSafeInsetTop(); r = cut.getSafeInsetRight(); b = cut.getSafeInsetBottom(); }
         if (show) {
             Insets p = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsets(WindowInsets.Type.tappableElement()) : w.getTappableElementInsets();
-            int s = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top : w.getStableInsetTop();
-            said = s;
-            if (s == 0) {                    // after a turn Android can say the bar has no height with the bar in plain sight
-                int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
-                if (id != 0) s = getResources().getDimensionPixelSize(id);
-            }
+            int s = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsets(WindowInsets.Type.statusBars()).top : w.getSystemWindowInsetTop();
             l = Math.max(l, p.left);
             r = Math.max(r, p.right);
             t = Math.max(t, Math.max(p.top, s));
             b = Math.max(b, p.bottom);
         }
         float d = getResources().getDisplayMetrics().density;
-        String was = told;
         told = "self.demNative&&demNative({e:'inset',t:" + t / d + ",b:" + b / d + ",l:" + l / d + ",r:" + r / d + ",sys:" + show + "})";
-        if (!told.equals(was))
-            Hub.log(mode, "edges " + l + " " + t + " " + r + " " + b + ", bars " + show + ", bar said " + said + ", hole " + (cut == null ? "none" : cut.getSafeInsetTop() + "") + ", window " + root.getWidth() + "x" + root.getHeight());
         js(told);
     }
 

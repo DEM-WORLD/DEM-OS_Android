@@ -180,7 +180,6 @@ for i in range(3):
     sh('wm size reset'); until(lambda: state().get('stack') is True, 20)
     settled(f'13-upright-{i}', f'whole after turning back, {i + 1}')
     check(f'the menu starts below the camera hole, {i + 1}', strip(f'13-upright-{i}') > 90, strip(f'13-upright-{i}'))
-print('\n'.join('EDGE ' + l[:200] for l in adb('logcat', '-d', '-v', 'time', '-s', 'DEMOS:*').splitlines() if 'edges ' in l or 'drawn ' in l or 'state ' in l and '"inset"' in l and not print('EDGE ' + l[:18] + ' page ' + str(re.findall(r'"stack":\w+|"inset":\[[^]]*\]', l)))))
 print('\n'.join(log().splitlines()[-25:])[:3500])
 
 sh(f'monkey -p {PKG} --pct-syskeys 0 --throttle 30 -s 7 1500', t=200); key(HOME); time.sleep(3)

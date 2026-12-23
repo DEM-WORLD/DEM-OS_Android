@@ -193,7 +193,9 @@ const saveMenu=()=>{mver++;if(!TOPW&&!dry&&!(APP&&!Object.values(APPS).some(a=>a
 // a check-up that was cut short: everything goes back to how it was before it began
 let cutShort=false;if(!TOPW){const n=store.get('snap');if(n&&n.busy){if(n.set)store.set('set',{...n.set,...(n.nop?{p1:(store.get('set')||{}).p1||null,p2:(store.get('set')||{}).p2||null}:{})});if(n.menu)store.set('menu',n.menu);store.set('snap',{...n,busy:0});cutShort=true}}
 // upright phones: preview above, icons below. Handhelds, tablets and sideways phones: side by side
-function fitScreen(){if(!ONE)return false;const W=Math.max(200,innerWidth*FK-IN.l-IN.r),H=Math.max(200,innerHeight*FK-IN.t-IN.b),S=dev.style,was=[TW,HT,HB,STK,s.side].join(),tl0=TL;let tw=W,bw=W,th=H,bh=H,tx=0,bx=0,by=0;
+// the real size of the screen. innerWidth can be a page still laid out for the way it was turned before, zoomed out to fit, and would keep it that way
+const scrW=()=>document.documentElement.clientWidth||innerWidth,scrH=()=>{const w=scrW();return w<innerWidth-1?innerHeight*w/innerWidth:innerHeight};
+function fitScreen(){if(!ONE)return false;const W=Math.max(200,scrW()*FK-IN.l-IN.r),H=Math.max(200,scrH()*FK-IN.t-IN.b),S=dev.style,was=[TW,HT,HB,STK,s.side].join(),tl0=TL;let tw=W,bw=W,th=H,bh=H,tx=0,bx=0,by=0;
  STK=H/W>=1.33;if(STK){th=Math.round(Math.min(W*.7,H-W*.88));bh=H-th;by=th;TW=th>=W*.64?320:205*W/th}else{bw=Math.round(Math.max(W*.5,Math.min(W*.64,H*1.15)));tw=W-bw;TW=cl(tw/(bw/320*.82),230,400);if(s.side==='left')tx=bw;else bx=tw}
  HT=TW*th/tw;HB=320*bh/bw;TRAY=HB-81.7;FTRAY=HB-114.7;TL=STK||HB>400;HX=TW/2;HY=90+(HT-225)/2;RG={W,H,top:[tx,0,tw,th],bot:[bx,by,bw,bh]};
  for(const[k,v]of Object.entries({tx:IN.l+tx,ty:IN.t,tw,th,bx:IN.l+bx,by:IN.t+by,bw,bh}))S.setProperty('--'+k,v+'px');S.setProperty('--hy',HY);const m=$('mini');if(m){m.height=540;m.width=Math.round(540*320/HB)}
