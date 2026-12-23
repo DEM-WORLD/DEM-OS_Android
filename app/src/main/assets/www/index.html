@@ -133,6 +133,8 @@ button.hint::before{content:"";position:absolute;inset:calc(-9*var(--u)) calc(-6
 .w-one .label{top:calc((var(--hy) + 67)*var(--u))}.w-one.ink .label{top:calc((var(--hy) + 69)*var(--u))}.w-one .label b{max-width:min(calc(270*var(--u)),92%)}.w-one #spin{left:15%;right:15%;top:calc((var(--hy) - 64)*var(--u));height:calc(128*var(--u))}
 .w-one .turn{top:calc(50% - 27.3*var(--u))}.w-one .view,.w-one .foot,.w-one .tab,.w-one .quick,.w-one .top,.w-one .turn{touch-action:pan-x}.w-one #spin{touch-action:none}.w-one .duo{display:none}
 .touch .hint.r,.touch #y b,.touch #setx kbd{display:none}.touch .hint.l{left:calc(12*var(--u))}
+/* a narrow preview: the clock and date get smaller instead of wrapping */
+.w-one .stat{white-space:nowrap;font-size:calc(11.5*var(--uf)*min(var(--ts),1.12));gap:calc(5*var(--uf))}.w-one .stat>*{--u:var(--uf);white-space:nowrap;flex-shrink:0}.w-one #safeb:not([hidden])~#date{display:none}
 .sysbar #clock,.sysbar .bat,.sysbar .stat>svg:first-child{display:none}
 .w-one #tip{grid-template-columns:minmax(0,1fr) auto}.w-one #mini{width:auto;height:100%;max-width:calc(150*var(--u));object-fit:contain;box-shadow:none}
 .side #tip{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);left:calc(10*var(--u));right:calc(10*var(--u))}.side #mini{max-width:100%;width:100%}
