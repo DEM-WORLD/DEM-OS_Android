@@ -196,6 +196,8 @@ public abstract class ScreenActivity extends Activity {
         turn();
         fullscreen();                       // the bars can differ between upright and sideways
         root.requestApplyInsets();
+        // the edges can be told too early, while the screen is still turning
+        for (int ms : new int[]{400, 1200, 2500}) ui.postDelayed(root::requestApplyInsets, ms);
         fitIn(400);
     }
 
@@ -204,6 +206,7 @@ public abstract class ScreenActivity extends Activity {
         @Override
         public void run() {
             ui.postDelayed(this, 5000);
+            if (shown) root.requestApplyInsets();
             fitIn(0);
             long age = System.currentTimeMillis() - built;
             if (!shown || web == null || age < 12_000) return;

@@ -138,21 +138,35 @@ sh('wm size reset'); sh('wm density reset'); time.sleep(6); key(HOME)
 check('back to the tall layout', until(lambda: state().get('stack') is True, 40), state()); time.sleep(4); shot('10-phone-again')
 
 
-def dark(n):
-    """How much of the icon half is pure black, so not drawn."""
+def holes(n):
+    """Blocks of the menu that are pure black, so never drawn. The strip beside the camera hole is meant to be black."""
     from PIL import Image
     im = Image.open(f'results/{n}.png').convert('L')
     w_, h_ = im.size
-    px = im.crop((0, int(h_ * .42), w_, int(h_ * .9))).resize((60, 60)).tobytes()
-    return sum(v < 6 for v in px) / len(px)
+    edge = max(state().get('inset') or [0]) * 3
+    b, out = min(w_, h_) // 9, []
+    for y in range(edge if h_ > w_ else 0, h_ - b, b):
+        for x in range(edge if w_ > h_ else 0, w_ - b, b):
+            if im.crop((x, y, x + b, y + b)).getextrema()[1] < 6:
+                out.append((x, y))
+    return out
 
 
-for i in range(8):
-    time.sleep(4); shot('11-settled')
-    if dark('11-settled') < .3 and (state().get('inset') or [0])[0] > 10:
-        break
-check('it settles after changing shape', dark('11-settled') < .3, f'{dark("11-settled"):.2f} dark after {4 + 4 * i} s')
-check('room for the camera hole is back', (state().get('inset') or [0])[0] > 10, state().get('inset'))
+def settled(n, name):
+    for t in range(6):
+        time.sleep(4); shot(n)
+        if not holes(n):
+            break
+    check(name, not holes(n), f'{len(holes(n))} black blocks after {4 + 4 * t} s')
+
+
+settled('11-settled', 'it is whole after changing shape')
+check('room for the camera hole is back', (state().get('inset') or [0])[0] > 30, state().get('inset'))
+for i in range(3):
+    sh('wm size 2400x1080'); until(lambda: state().get('stack') is False, 20)
+    settled(f'12-turned-{i}', f'whole after turning sideways, {i + 1}')
+    sh('wm size reset'); until(lambda: state().get('stack') is True, 20)
+    settled(f'13-upright-{i}', f'whole after turning back, {i + 1}')
 print('\n'.join(log().splitlines()[-25:])[:3500])
 
 sh(f'monkey -p {PKG} --pct-syskeys 0 --throttle 30 -s 7 1500', t=200); key(HOME); time.sleep(3)
