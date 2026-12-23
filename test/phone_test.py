@@ -81,8 +81,12 @@ sh('cmd overlay enable com.android.internal.display.cutout.emulation.tall'); tim
 print(adb('install', '-r', '-g', 'app/build/outputs/apk/release/app-release.apk', t=180).strip())
 sh('cmd role add-role-holder android.app.role.HOME ' + PKG)
 adb('logcat', '-c')
-key(HOME)
-check('it becomes the home app', until(lambda: PKG in front(), 40), front())
+for _ in range(6):                              # a slow emulator takes a moment to change home apps
+    key(HOME, 2)
+    if until(lambda: PKG in front(), 12):
+        break
+    sh('cmd role add-role-holder android.app.role.HOME ' + PKG)
+check('it becomes the home app', PKG in front(), front())
 check('the menu starts', until(lambda: 'one: ready' in log(), 90))
 until(lambda: state().get('shape'), 40); calm(); time.sleep(4)
 s = state()
@@ -160,6 +164,14 @@ def settled(n, name):
     check(name, not holes(n), f'{len(holes(n))} black blocks after {4 + 4 * t} s')
 
 
+def strip(n):
+    """How far down the menu starts, in pixels."""
+    from PIL import Image
+    im = Image.open(f'results/{n}.png').convert('L')
+    x = im.size[0] // 2
+    return next((y for y in range(im.size[1]) if im.getpixel((x, y)) > 120), 0)
+
+
 settled('11-settled', 'it is whole after changing shape')
 check('room for the camera hole is back', (state().get('inset') or [0])[0] > 30, state().get('inset'))
 for i in range(3):
@@ -167,6 +179,7 @@ for i in range(3):
     settled(f'12-turned-{i}', f'whole after turning sideways, {i + 1}')
     sh('wm size reset'); until(lambda: state().get('stack') is True, 20)
     settled(f'13-upright-{i}', f'whole after turning back, {i + 1}')
+    check(f'the menu starts below the camera hole, {i + 1}', strip(f'13-upright-{i}') > 90, strip(f'13-upright-{i}'))
 print('\n'.join(log().splitlines()[-25:])[:3500])
 
 sh(f'monkey -p {PKG} --pct-syskeys 0 --throttle 30 -s 7 1500', t=200); key(HOME); time.sleep(3)

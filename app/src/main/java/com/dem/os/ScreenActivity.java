@@ -197,7 +197,7 @@ public abstract class ScreenActivity extends Activity {
         fullscreen();                       // the bars can differ between upright and sideways
         root.requestApplyInsets();
         // the edges can be told too early, while the screen is still turning
-        for (int ms : new int[]{400, 1200, 2500}) ui.postDelayed(root::requestApplyInsets, ms);
+        for (int ms : new int[]{400, 1200, 2500}) ui.postDelayed(() -> { fullscreen(); root.requestLayout(); root.requestApplyInsets(); }, ms);
         fitIn(400);
     }
 
