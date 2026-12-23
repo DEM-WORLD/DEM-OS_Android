@@ -137,7 +137,26 @@ time.sleep(1); shot('09-handheld-end')
 sh('wm size reset'); sh('wm density reset'); time.sleep(6); key(HOME)
 check('back to the tall layout', until(lambda: state().get('stack') is True, 40), state()); time.sleep(4); shot('10-phone-again')
 
+
+def dark(n):
+    """How much of the icon half is pure black, so not drawn."""
+    from PIL import Image
+    im = Image.open(f'results/{n}.png').convert('L')
+    w_, h_ = im.size
+    px = im.crop((0, int(h_ * .42), w_, int(h_ * .9))).resize((60, 60)).tobytes()
+    return sum(v < 6 for v in px) / len(px)
+
+
+for i in range(8):
+    time.sleep(4); shot('11-settled')
+    if dark('11-settled') < .3 and (state().get('inset') or [0])[0] > 10:
+        break
+check('it settles after changing shape', dark('11-settled') < .3, f'{dark("11-settled"):.2f} dark after {4 + 4 * i} s')
+check('room for the camera hole is back', (state().get('inset') or [0])[0] > 10, state().get('inset'))
+print('\n'.join(log().splitlines()[-25:])[:3500])
+
 sh(f'monkey -p {PKG} --pct-syskeys 0 --throttle 30 -s 7 1500', t=200); key(HOME); time.sleep(3)
+print('device answers:', repr(sh('echo yes').strip()), sh('cat /proc/loadavg').strip(), sh('dumpsys meminfo ' + PKG + ' | grep "TOTAL PSS"').strip())
 crash = sh('logcat -d -b crash | grep -A12 ' + PKG)
 check('no crash in 1,500 random events', not crash.strip(), crash[:900])
 check('still there after that', until(lambda: PKG in front(), 25), front())
