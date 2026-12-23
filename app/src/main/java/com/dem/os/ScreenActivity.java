@@ -193,6 +193,7 @@ public abstract class ScreenActivity extends Activity {
     @Override
     public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
+        turn();
         fullscreen();                       // the bars can differ between upright and sideways
         root.requestApplyInsets();
         fitIn(400);
@@ -332,6 +333,15 @@ public abstract class ScreenActivity extends Activity {
 
     void tellInsets() { if (!told.isEmpty()) js(told); }
 
+    /** Is this device made to be held sideways, like a handheld? Goes by its own shape, however it is turned right now. */
+    @SuppressWarnings("deprecation")
+    private boolean wide() {
+        android.view.Display d = getWindowManager().getDefaultDisplay();
+        android.graphics.Point p = new android.graphics.Point();
+        d.getRealSize(p);
+        return d.getRotation() % 2 == 0 ? p.x > p.y : p.y > p.x;
+    }
+
     /** Phones stay upright. With a controller, or on a big screen, it goes the way Android says. */
     void turn() {
         String v = Phone.pref("turn", "auto");
@@ -339,7 +349,7 @@ public abstract class ScreenActivity extends Activity {
         if ("port".equals(v)) o = ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT;
         else if ("land".equals(v)) o = ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE;
         else if ("free".equals(v)) o = ActivityInfo.SCREEN_ORIENTATION_FULL_USER;
-        else if (!Hub.pad() && getResources().getConfiguration().smallestScreenWidthDp < 600) o = ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT;
+        else if (!Hub.pad() && !wide() && getResources().getConfiguration().smallestScreenWidthDp < 600) o = ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT;
         if (getRequestedOrientation() != o) setRequestedOrientation(o);
     }
 
