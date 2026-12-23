@@ -329,8 +329,12 @@ public abstract class ScreenActivity extends Activity {
         if (cut != null) { l = cut.getSafeInsetLeft(); t = cut.getSafeInsetTop(); r = cut.getSafeInsetRight(); b = cut.getSafeInsetBottom(); }
         if (show) {
             Insets p = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsets(WindowInsets.Type.tappableElement()) : w.getTappableElementInsets();
-            // the bar's height even while Android says it is away: after a turn it can say so with the bar in plain sight
             int s = android.os.Build.VERSION.SDK_INT >= 30 ? w.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top : w.getStableInsetTop();
+            if (s == 0) {                    // after a turn Android can say the bar has no height with the bar in plain sight
+                int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
+                if (id != 0) s = getResources().getDimensionPixelSize(id);
+                Hub.log(mode, "bar height said to be 0, using " + s);
+            }
             l = Math.max(l, p.left);
             r = Math.max(r, p.right);
             t = Math.max(t, Math.max(p.top, s));
