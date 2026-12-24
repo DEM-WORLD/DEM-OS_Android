@@ -25,13 +25,13 @@ jobs:
           BUILD_NUMBER: ${{ github.run_number }}
         run: gradle :app:assembleRelease --stacktrace
       - name: Name the APK
-        run: cp app/build/outputs/apk/release/app-release.apk DEM-OS-Android-1.0.${{ github.run_number }}.apk
+        run: cp app/build/outputs/apk/release/app-release.apk DEM-OS-Android-1.1.${{ github.run_number }}.apk
       - name: Publish a release for Obtainium
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: DEM//OS for Android 1.0.${{ github.run_number }}${{ github.ref_name == 'beta' && ' (test build)' || '' }}
+          tag_name: v1.1.${{ github.run_number }}
+          name: DEM//OS for Android 1.1.${{ github.run_number }}${{ github.ref_name == 'beta' && ' (test build)' || '' }}
           prerelease: ${{ github.ref_name == 'beta' }}
           make_latest: ${{ github.ref_name != 'beta' }}
           target_commitish: ${{ github.sha }}
-          files: DEM-OS-Android-1.0.${{ github.run_number }}.apk
+          files: DEM-OS-Android-1.1.${{ github.run_number }}.apk

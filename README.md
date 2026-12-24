@@ -23,8 +23,13 @@ To go back: Android Settings, Apps, Default apps, Home app.
 
 ## What it does
 
+- **A clean start:** the white style, and an empty home. **All apps** (the magnifier, or swipe up) has everything. Hold an app there
+  to put it on your home, see its info or uninstall it.
+- **Bars your way:** Settings, Bars has a switch for the top bar, the bottom bar, the time, date, battery, Wi-Fi, app name and every
+  button. With the bars off, the time stays and your icons get the room.
+- **18 widgets,** from a record player and weather to a calendar, timer, checklist, world clock and Blot.
 - **One tap opens.** Hold an icon for options, hold and move to rearrange or make folders.
-- **Swipe down** for notifications, **swipe up** to search.
+- **Swipe down** for notifications, **swipe up** for All apps.
 - **Controls:** internet, Bluetooth, volume, flashlight and quick settings in one place.
 - **App shortcuts** and **App info** in an app's options.
 - **Notification dots,** if you allow it.
