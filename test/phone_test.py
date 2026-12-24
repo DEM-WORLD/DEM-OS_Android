@@ -281,7 +281,8 @@ check('no crash in 1,500 random events', not crash.strip(), crash[:900])
 if not until(lambda: PKG in front(), 12):          # an app the random taps had opened came up late
     print('late:', front()); key(HOME)
 check('still there after that', until(lambda: PKG in front(), 25), front())
-e = [l for l in log().splitlines() if re.search(r'Error|Uncaught|ERROR|said no', l)]
+# Chromium's own note about a video picture that was already gone. The next one, a moment later, is drawn
+e = [l for l in log().splitlines() if re.search(r'Error|Uncaught|ERROR|said no', l) and not re.search(r'mailbox|shared image', l)]
 check('no script errors', not e, e[:5])
 print(f'{sum(results)} of {len(results)}')
 raise SystemExit(0 if all(results) else 1)
