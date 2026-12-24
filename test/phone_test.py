@@ -211,6 +211,57 @@ for i in range(2):
     check(f'icons have a good size after folding, {i + 1}', 5 <= state().get('rows', 0) <= 7, state())
 print('\n'.join(log().splitlines()[-25:])[:3500])
 
+# ---- the sleek look, and live wallpapers, driven through the page itself
+import urllib.request
+import websocket
+
+
+def ev(js):
+    try:
+        adb('forward', 'tcp:9222', 'localabstract:webview_devtools_remote_' + sh('pidof ' + PKG).strip().split()[0])
+        q = json.loads(urllib.request.urlopen('http://localhost:9222/json', timeout=20).read())[0]
+        c = websocket.create_connection(q['webSocketDebuggerUrl'], suppress_origin=True, timeout=40)
+        c.send(json.dumps({'id': 1, 'method': 'Runtime.evaluate', 'params': {'expression': js, 'returnByValue': True}}))
+        while True:
+            r = json.loads(c.recv())
+            if r.get('id') == 1:
+                c.close(); r = r['result']
+                return 'ERR ' + str(r['exceptionDetails'].get('exception', {}).get('description')) if 'exceptionDetails' in r else r['result'].get('value')
+    except Exception as e:
+        return 'ERR ' + repr(e)
+
+
+def style(t):
+    ev("dem.set.open('look'),1"); time.sleep(1); ev(f"document.querySelector('[data-t={t}]').click()"); time.sleep(1); ev('dem.set.close(),1'); time.sleep(3)
+
+
+key(HOME); time.sleep(1); style('Sleek'); shot('21-sleek')
+n = ev('dem.LV.n'); time.sleep(4); n2 = ev('dem.LV.n')
+check('Sleek: the wallpaper moves', isinstance(n2, int) and n2 - n > 6, f'{n} to {n2} in 4 s')
+for m in ('grid', 'aurora', 'sea'):
+    ev(f"dem.put('lv','{m}'),1"); time.sleep(2.5); shot('22-' + m)
+adb('push', 'test/clip.mp4', '/sdcard/Movies/clip.mp4'); sh('content call --uri content://media --method scan_volume --arg external_primary')
+ev("dem.set.open('wall'),1"); time.sleep(1.5)
+ev("[...document.querySelectorAll('#set button')].find(b=>b.textContent.includes('Your own video')).click()"); time.sleep(5)
+x = ''
+for q in range(6):
+    sh('uiautomator dump /sdcard/u.xml'); x = sh('cat /sdcard/u.xml')
+    box = r'[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'
+    m = re.search(r'text="clip.mp4"' + box, x)
+    v = m or (q % 2 and re.search(r'text="(?:Videos|Movies)"' + box, x)) or re.search(r'content-desc="Show roots"' + box, x)
+    if v:
+        v = [int(i) for i in v.groups()]; sh(f'input tap {(v[0] + v[2]) // 2} {(v[1] + v[3]) // 2 - (40 if m else 0)}')
+    time.sleep(3)
+    if m:
+        break
+else:
+    print('   the picker shows', re.findall(r'text="([^"]+)"', x)[:40]); shot('picker')
+check('your own video is copied in', until(lambda: str(ev('dem.s.v1')).endswith('.mp4'), 15), ev('dem.s.v1'))
+check('and it plays', until(lambda: ev('!!(dem.LV.VD.w1&&dem.LV.VD.w1.ok&&dem.LV.VD.w2&&dem.LV.VD.w2.ok)') is True, 20), ev('JSON.stringify([dem.LV.VD.w1&&dem.LV.VD.w1.ok,dem.LV.VD.w1&&dem.LV.VD.w1.bad])'))
+ev('dem.set.close(),1'); key(HOME); time.sleep(3); shot('23-video')
+ev("dem.s.v1=dem.s.v2=null;dem.put('lv',''),1"); style('White'); check('back to White, with its own bars', ev('dem.s.t+dem.s.lv+dem.s.tbg+dem.s.big') == 'Whitetruetrue', ev('dem.s.t+dem.s.lv+dem.s.tbg+dem.s.big')); shot('24-white-again')
+style('Sleek')
+
 sh(f'monkey -p {PKG} --pct-syskeys 0 --throttle 30 -s 7 1500', t=200); key(HOME); time.sleep(3)
 print('device answers:', repr(sh('echo yes').strip()), sh('cat /proc/loadavg').strip(), sh('dumpsys meminfo ' + PKG + ' | grep "TOTAL PSS"').strip())
 crash = sh('logcat -d -b crash | grep -A12 ' + PKG)

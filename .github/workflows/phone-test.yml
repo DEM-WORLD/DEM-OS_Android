@@ -26,7 +26,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - run: pip install pillow
+      - run: pip install pillow websocket-client
       - name: Use it like a phone and like a handheld
         uses: reactivecircus/android-emulator-runner@v2
         with:
