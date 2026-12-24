@@ -235,6 +235,18 @@ def style(t):
     ev("dem.set.open('look'),1"); time.sleep(1); ev(f"document.querySelector('[data-t={t}]').click()"); time.sleep(1); ev('dem.set.close(),1'); time.sleep(3)
 
 
+odd = []
+for k in ('home', 'layout', 'look', 'color', 'wall', 'bars', 'icons', 'widgets', 'text', 'screens', 'fix', 'save', 'about'):
+    ev(f"dem.set.open('{k}'),1"); time.sleep(.6); x = str(ev('document.body.innerText')); odd += [k + ': ' + w for w in ('undefined', 'NaN', '[object') if w in x]
+    if k in ('home', 'bars'):
+        shot('25-' + k)
+check('no settings page shows a broken word', not odd, odd)
+ev('dem.set.close(),1'); key(HOME); time.sleep(1)
+n = ev('dem.slots.filter(Boolean).length'); ev('dem.MS.start(),1'); time.sleep(1.5)
+ev("[0,1,2].forEach(i=>document.querySelectorAll('#cells .cell')[dem.slots.map((t,j)=>t?j:-1).filter(j=>j>=0)[i]].click())"); time.sleep(1); shot('26-several')
+ev("document.querySelector('#msb [data-k=off]').click()"); time.sleep(1.5)
+check('three picked together leave home together', ev('dem.slots.filter(Boolean).length') == n - 3, f"{n} -> {ev('dem.slots.filter(Boolean).length')}")
+ev('dem.set.undo(),1'); time.sleep(1); check('and undo brings them back', ev('dem.slots.filter(Boolean).length') == n)
 key(HOME); time.sleep(1); style('Sleek'); shot('21-sleek')
 n = ev('dem.LV.n'); time.sleep(4); n2 = ev('dem.LV.n')
 check('Sleek: the wallpaper moves', isinstance(n2, int) and n2 - n > 6, f'{n} to {n2} in 4 s')

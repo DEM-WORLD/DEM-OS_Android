@@ -23,13 +23,14 @@ To go back: Android Settings, Apps, Default apps, Home app.
 
 ## What it does
 
-- **A clean start:** the white style, and an empty home. **All apps** (the magnifier, or swipe up) has everything. Hold an app there
+- **A clean start:** the white style, and an empty home. After an update it asks once if you want to start empty. **All apps** (the magnifier, or swipe up) has everything. Hold an app there
   to put it on your home, see its info or uninstall it.
 - **Sleek:** Settings, Style, Sleek (or Sleek Light). Only the time, Wi-Fi and battery on top, icons without frames, and the rest
   is your wallpaper. Your own bars come back when you pick another style.
 - **Live wallpapers:** Settings, Wallpaper. Eight in your own colors, your own video, GIF or animated WebP (up to 150 MB), and one
   that takes on the colors of the app you are on. They hold still while you play, after two minutes without a touch, and when
   the battery is low.
+- **Select several:** hold an app, or Settings, Icons. Pick as many as you like, then take them off home or put them in one folder.
 - **Bars your way:** Settings, Bars has a switch for the top bar, the bottom bar, the time, date, battery, Wi-Fi, app name and every
   button. With the bars off, the time stays and your icons get the room.
 - **18 widgets,** from a record player and weather to a calendar, timer, checklist, world clock and Blot.
