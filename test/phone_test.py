@@ -215,6 +215,8 @@ sh(f'monkey -p {PKG} --pct-syskeys 0 --throttle 30 -s 7 1500', t=200); key(HOME)
 print('device answers:', repr(sh('echo yes').strip()), sh('cat /proc/loadavg').strip(), sh('dumpsys meminfo ' + PKG + ' | grep "TOTAL PSS"').strip())
 crash = sh('logcat -d -b crash | grep -A12 ' + PKG)
 check('no crash in 1,500 random events', not crash.strip(), crash[:900])
+if not until(lambda: PKG in front(), 12):          # an app the random taps had opened came up late
+    print('late:', front()); key(HOME)
 check('still there after that', until(lambda: PKG in front(), 25), front())
 e = [l for l in log().splitlines() if re.search(r'Error|Uncaught|ERROR|said no', l)]
 check('no script errors', not e, e[:5])
