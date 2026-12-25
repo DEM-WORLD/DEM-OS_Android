@@ -241,6 +241,12 @@ for k in ('home', 'layout', 'look', 'color', 'wall', 'bars', 'icons', 'widgets',
     if k in ('home', 'bars'):
         shot('25-' + k)
 check('no settings page shows a broken word', not odd, odd)
+ev("dem.set.open('bars'),1"); time.sleep(3); shot('27-preview')
+x = ev("(()=>{const q=i=>document.querySelector(i).getBoundingClientRect(),a=q('#top'),b=q('#pvb'),c=q('#tin'),t=q('#tip');return JSON.stringify([c.width<a.width*.7,b.right<=a.right+1&&b.bottom<=a.bottom+1,!!document.querySelector('#pvc #gear'),t.right<=c.left+1||t.top>=c.bottom-1])})()")
+check('settings shows the whole screen, small', x == '[true,true,true,true]', x)
+ev("dem.set.fo(dem.set.rk().findIndex(r=>r[2]=='The preview shows')),dem.press('left'),1"); time.sleep(2); ev('dem.set.close(),1'); time.sleep(2); shot('28-only-wallpaper')
+check('only the wallpaper up there', ev("[...document.querySelectorAll('#stat *,#label *,.hint')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!='hidden').length") == 0)
+ev("dem.set.open('bars'),1"); time.sleep(1); ev("dem.set.fo(dem.set.rk().findIndex(r=>r[2]=='The preview shows')),dem.press('right'),1"); time.sleep(1)
 ev('dem.set.close(),1'); key(HOME); time.sleep(1)
 n = ev('dem.slots.filter(Boolean).length'); ev('dem.MS.start(),1'); time.sleep(1.5)
 ev("[0,1,2].forEach(i=>document.querySelectorAll('#cells .cell')[dem.slots.map((t,j)=>t?j:-1).filter(j=>j>=0)[i]].click())"); time.sleep(1); shot('26-several')
