@@ -209,6 +209,40 @@ for i in range(2):
     sh('wm size reset'); sh('wm density reset'); until(lambda: state().get('shp') == 'tall', 20)
     settled(f'15-folded-{i}', f'whole after folding, {i + 1}')
     check(f'icons have a good size after folding, {i + 1}', 5 <= state().get('rows', 0) <= 7, state())
+
+# ---- the new layouts, on the device itself, in three shapes
+def ev(js):
+    import json, urllib.request, websocket
+    try:
+        adb('forward', 'tcp:9222', 'localabstract:webview_devtools_remote_' + sh('pidof ' + PKG).strip().split()[0])
+        q = json.loads(urllib.request.urlopen('http://localhost:9222/json', timeout=20).read())[0]
+        w = websocket.create_connection(q['webSocketDebuggerUrl'], suppress_origin=True, timeout=40)
+        w.send(json.dumps({'id': 1, 'method': 'Runtime.evaluate', 'params': {'expression': js, 'returnByValue': True}}))
+        while True:
+            r = json.loads(w.recv())
+            if r.get('id') == 1:
+                w.close(); r = r['result']
+                return 'ERR ' + str(r['exceptionDetails'].get('exception', {}).get('description')) if 'exceptionDetails' in r else r['result'].get('value')
+    except Exception as e:
+        return 'ERR ' + repr(e)
+
+
+key(HOME); time.sleep(2)
+check('the test can steer the menu', ev('dem.st().on') not in (None, 0) and 'ERR' not in str(ev('1')), str(ev('dem.st().on')))
+bad0 = "dem.log.filter(l=>/could not be drawn|Error|rror:/.test(JSON.stringify(l))).length"
+e0 = ev(bad0)
+for name, size, dens in (('phone', None, None), ('odin', '1080x1920', '320'), ('unfolded', '1726x2156', '400')):
+    if size:
+        sh('wm size ' + ('1920x1080' if name == 'odin' else size)); sh('wm density ' + dens); time.sleep(8); key(HOME); time.sleep(6)
+    for th, tl, bl in (('Series', 'home', 'lib'), ('Showcase', 'show', 'mosaic'), ('Lineup', 'show', 'row'), ('Gallery', 'case', 'flow'), ('Records', None, 'flow'), ('Cinema', None, 'flow'), ('Cases', None, 'flow'), ('OLED', None, None)):
+        ev(f"dem.set.close();dem.theme('{th}');dem.pick(1,1,true);1"); time.sleep(5); shot(f'30-{name}-{th.lower()}')
+        got = ev("[dem.s.t,dem.s.tl,dem.s.bl].join()")
+        check(f'{name}: {th}', str(got).split(',')[0] == th and (not tl or str(got).split(',')[1] == tl) and (not bl or str(got).split(',')[2] == bl), got)
+    ev("dem.theme('White');dem.put('tl','disc');dem.put('dk',true);1"); time.sleep(5); shot(f'31-{name}-disc-dock')
+    ev("dem.put('tl','clock');dem.put('ck','melt');1"); time.sleep(5); shot(f'32-{name}-clock')
+    ev("dem.put('tl','classic');dem.put('bl','grid');dem.put('dk',false);dem.set.open('lay');1"); time.sleep(4); shot(f'33-{name}-settings'); ev('dem.set.close();1')
+check('no errors while drawing any of it', ev(bad0) == e0, f'{e0} then {ev(bad0)} ' + str(ev("JSON.stringify(dem.log.slice(0,6))"))[:600])
+sh('wm size reset'); sh('wm density reset'); time.sleep(5)
 print('\n'.join(log().splitlines()[-25:])[:3500])
 
 # ---- the sleek look, and live wallpapers, driven through the page itself

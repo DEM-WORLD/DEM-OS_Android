@@ -14,6 +14,20 @@ To go back: Android Settings, Apps, Default apps, Home app.
 
 ## It fits the screen
 
+- **Gallery, Records, Cinema and Cases**: four kinds of cover flow. Rounded covers over a dark mirror, a stack of CDs you go through with up and down (press A and the case opens: the disc turns and the inside of the lid says what it is, A again starts it), a shelf of old tape boxes where the one you are on turns around and its tape looks out, and a long row of clear cases. Apps get a poster made from their icon.
+- **Only your wallpaper, and what you put on it**: Settings, Layouts, Wallpaper only, for the preview, the icons or both.
+  Hold an empty place or press X to add widgets, apps and games. Drag them where you want, or pick Move and use the D-pad; L and R change the size.
+- **Seven clocks**: Settings, Layouts, Clock turns the preview into nothing but a clock: Plain, Flip, Dots, Poster, Melted, Paper and Dancing.
+- **Spinning CD**: Settings, Layouts, for the preview. A large CD stands in space, and flips over and spins each time you pick something else.
+- **Series**: laid out like a modern game console. The preview has your name, shortcuts, a row of tiles and four cards: browse your games, keep playing, music, and one that picks something for you. Your icons become a library with a tab for every folder. L and R change tabs.
+- **White and Black**, and Red, Blue, Yellow and Pink in Settings, Colors, follow the real 3DS menu closely: soft top bar with a blue signal and battery, a tray set into the page, thick corner brackets that move a little, and folders that show their first letter.
+- **Showcase, Lineup and Gallery**: three styles built around your games. The title screen or picture of the game you are on fills the preview, with its logo and how long you played. Below are large tiles, one line, or covers standing in a row, and a dock with five apps. Settings, Layouts mixes them any way you like, also with every other style. Settings, Games gets title screens and logos from the free libretro collection and Switch banners from Nintendo's store, only when you ask for them.
+- **Your own pictures**: hold an app, game or folder and choose Change picture. Give it another icon, a plain tile in a color, or a picture of its own for the preview.
+- **OLED**: Settings, Style, OLED. As much of the screen as possible is pure black, where an OLED screen is switched off. App icons
+  lose their background, and widgets, folders and menus turn black too. Icons, Icon colors has it for any style, or in one color.
+- **Fonts for every style**: 34 to choose from in Settings, Text and sound, each shown in its own letters. Load up to 12 of your own;
+  they stay on your device. White and Black keep the classic handheld letters.
+- **Start**: flat signs build a poster of DEM//OS over the whole screen, then it is cut away in squares. Any button or touch skips it. Settings, Motion turns it off.
 - **Layouts:** Settings, Layout. Preview on top, Preview below, Icons right, Icons left, Showcase, Slim bar and Icons only, or
   Automatic. Tall, square (unfolded) and wide screens each remember their own, with their own number of rows.
 - **Optimization** (the bolt on the bar) holds everything still so a game gets the power. It turns on by itself while a game is open.
