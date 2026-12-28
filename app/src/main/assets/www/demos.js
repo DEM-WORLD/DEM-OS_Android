@@ -1408,13 +1408,13 @@ function tick(now){raf=0;const real=Math.max(0,now-prev)/1000,dt=Math.min(.034,r
  if(mv||sway>0||dirtyB||dirtyT||lvSeen()||(rec&&!covered()&&!set.on)||spT)raf=requestAnimationFrame(tick)}catch(e){trouble(e)}}
 // If moving things turn choppy, lower the sharpness a step instead of stuttering
 function pace(real,mv){if(!s.auto||!mv||real>.4){slow.length=0;return}slow.push(real);if(slow.length<50)return;const a=slow.reduce((x,y)=>x+y)/slow.length;slow.length=0;if(a>.03&&autoK>.55){autoK=autoK>.9?.8:autoK>.7?.65:.5;sizes();ver++;log(`Drawing was slow, so sharpness went to ${Math.round(autoK*100)}%`)}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){pend.top=pend.bot=0;wake()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pend.top=pend.bot=0;lastTouch=now_();/* somebody came back to it */wake()}});
 
 // ---------- countermeasures
 // Each screen has its own drawing surface with its own life. Restarting one never touches the other
 function surface(k){const id=k==='top'?'g1':'g2',old=$(id),c=document.createElement('canvas');c.id=id;old.replaceWith(c);{const d=dims(k);if(d[0]){c.width=d[0];c.height=d[1]}}c.addEventListener('webglcontextlost',e=>{e.preventDefault();log(`The ${k==='top'?'preview':'icon'} half lost its graphics memory`,1)});c.addEventListener('webglcontextrestored',()=>{if(s.fix)restart(k,'got its graphics memory back')});
  try{const g=new Glass(c,k==='top'?TW:BU,k==='bot'&&TOPW?A:null);g.look=look_;if(k==='top')A=g;else B=g;return true}catch(e){if(k==='top')A=null;else B=null;dev.classList.add('nogl');log('This device cannot draw the menu with its graphics chip',1);return false}}
-function restart(k,why){if(!need(k)){if(why)send({k:'restart',why});return}if(TOPW)k='top';const g=k==='top'?A:B;try{g&&g.free();const x=g&&g.g.getExtension('WEBGL_lose_context');x&&!g.g.isContextLost()&&x.loseContext()}catch(e){}frozen[k]=0;pend[k]=0;lookSoon();if(!surface(k)||(TOPW&&!surface('bot')))return;made={};SP.length=0;uploads();parts();walls();faces();measure();aim(true);if(why)log(`Restarted the ${k==='top'?'preview':'icon'} half: it ${why}`);ready();wake()}
+function restart(k,why){if(!need(k)){if(why)send({k:'restart',why});return}if(TOPW)k='top';const g=k==='top'?A:B;try{g&&g.free();const x=g&&g.g.getExtension('WEBGL_lose_context');x&&!g.g.isContextLost()&&x.loseContext()}catch(e){}frozen[k]=0;pend[k]=0;lookSoon();if(!surface(k)||(TOPW&&!surface('bot')))return;made={};SP.length=0;bigAll();/* the large pictures and covers were on the old surface too */uploads();parts();walls();faces();measure();aim(true);if(why)log(`Restarted the ${k==='top'?'preview':'icon'} half: it ${why}`);ready();wake()}
 function redraw(why){for(const k of TOPW?['top']:['top','bot'])if(need(k))restart(k);if(BOTW)send({k:'restart',why:''});log(why||'Rebuilt the menu')}
 // The watchdog: a screen that was asked to draw and has not for two seconds is stuck
 // A screen whose picture is cut off is found and put right: often just after starting or waking, now and then after that

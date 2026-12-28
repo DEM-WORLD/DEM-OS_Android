@@ -236,6 +236,9 @@ for name, size, dens in (('phone', None, None), ('odin', '1080x1920', '320'), ('
         sh('wm size ' + ('1920x1080' if name == 'odin' else size)); sh('wm density ' + dens); time.sleep(8); key(HOME); time.sleep(6)
     for th, tl, bl in (('Series', 'home', 'lib'), ('Showcase', 'show', 'mosaic'), ('Lineup', 'show', 'row'), ('Gallery', 'case', 'flow'), ('Records', None, 'flow'), ('Cinema', None, 'flow'), ('Cases', None, 'flow'), ('OLED', None, None)):
         ev(f"dem.set.close();dem.theme('{th}');dem.pick(1,1,true);1"); time.sleep(5); shot(f'30-{name}-{th.lower()}')
+        if bl in ('lib', 'mosaic', 'row'):
+            big = ev("(()=>{const T=dem.B().T;return Object.keys(T).filter(k=>/^[bc]:/.test(k)&&T[k]).length})()")
+            check(f'{name}: {th} has its large pictures', isinstance(big, int) and big > 0, big)
         got = ev("[dem.s.t,dem.s.tl,dem.s.bl].join()")
         check(f'{name}: {th}', str(got).split(',')[0] == th and (not tl or str(got).split(',')[1] == tl) and (not bl or str(got).split(',')[2] == bl), got)
     ev("dem.theme('White');dem.put('tl','disc');dem.put('dk',true);1"); time.sleep(5); shot(f'31-{name}-disc-dock')
@@ -287,7 +290,7 @@ ev("[0,1,2].forEach(i=>document.querySelectorAll('#cells .cell')[dem.slots.map((
 ev("document.querySelector('#msb [data-k=off]').click()"); time.sleep(1.5)
 check('three picked together leave home together', ev('dem.slots.filter(Boolean).length') == n - 3, f"{n} -> {ev('dem.slots.filter(Boolean).length')}")
 ev('dem.set.undo(),1'); time.sleep(1); check('and undo brings them back', ev('dem.slots.filter(Boolean).length') == n)
-key(HOME); time.sleep(1); style('Sleek'); shot('21-sleek')
+sh('am start -a android.settings.SETTINGS'); time.sleep(3); key(HOME); time.sleep(2); style('Sleek'); shot('21-sleek')
 n = ev('dem.LV.n'); time.sleep(4); n2 = ev('dem.LV.n')
 check('Sleek: the wallpaper moves', isinstance(n2, int) and n2 - n > 6, f'{n} to {n2} in 4 s')
 for m in ('grid', 'aurora', 'sea'):
