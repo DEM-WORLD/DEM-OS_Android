@@ -14,6 +14,15 @@ To go back: Android Settings, Apps, Default apps, Home app.
 
 ## It fits the screen
 
+- **Where things go:** Settings, Layouts, Screen. Preview on top, Preview below, Icons right, Icons left, Showcase, Slim bar and Icons only, or
+  Automatic. Tall, square (unfolded) and wide screens each remember their own, with their own number of rows.
+- **Optimization** (the bolt on the bar) holds everything still so a game gets the power. It turns on by itself while a game is open.
+- **Upright phones:** the preview on top, a tall grid of icons below, room left for the camera hole.
+- **Handhelds, tablets and sideways phones:** the preview beside the icons, on the side you like.
+- Turning it re-lays everything, and turning it back puts your layout back.
+
+## What it does
+
 - **Gallery, Records, Cinema and Cases**: four kinds of cover flow. Rounded covers over a dark mirror, a stack of CDs you go through with up and down (press A and the case opens: the disc turns and the inside of the lid says what it is, A again starts it), a shelf of old tape boxes where the one you are on turns around and its tape looks out, and a long row of clear cases. Apps get a poster made from their icon.
 - **Only your wallpaper, and what you put on it**: Settings, Layouts, Wallpaper only, for the preview, the icons or both.
   Hold an empty place or press X to add widgets, apps and games. Drag them where you want, or pick Move and use the D-pad; L and R change the size.
@@ -28,19 +37,10 @@ To go back: Android Settings, Apps, Default apps, Home app.
 - **Fonts for every style**: 34 to choose from in Settings, Text and sound, each shown in its own letters. Load up to 12 of your own;
   they stay on your device. White and Black keep the classic handheld letters.
 - **Start**: flat signs build a poster of DEM//OS over the whole screen, then it is cut away in squares. Any button or touch skips it. Settings, Motion turns it off.
-- **Layouts:** Settings, Layout. Preview on top, Preview below, Icons right, Icons left, Showcase, Slim bar and Icons only, or
-  Automatic. Tall, square (unfolded) and wide screens each remember their own, with their own number of rows.
-- **Optimization** (the bolt on the bar) holds everything still so a game gets the power. It turns on by itself while a game is open.
-- **Upright phones:** the preview on top, a tall grid of icons below, room left for the camera hole.
-- **Handhelds, tablets and sideways phones:** the preview beside the icons, on the side you like.
-- Turning it re-lays everything, and turning it back puts your layout back.
-
-## What it does
-
 - **A clean start:** the white style, and an empty home. After an update it asks once if you want to start empty. **All apps** (the magnifier, or swipe up) has everything. Hold an app there
   to put it on your home, see its info or uninstall it.
-- **Settings you can see:** while you change something, a small picture shows your whole screen, just as it will look. Settings
-  starts with what most people use. Extended settings, on its first page, shows every small detail.
+- **Settings you can see:** while you change something, a small picture shows your whole screen, just as it will look. Styles,
+  colors, fonts and wallpapers are only tried on at first: touch one to see it, touch it again to keep it.
 - **Only the wallpaper up top:** Settings, Show and hide, "The preview shows". The time and battery move to the bottom.
 - **Sleek:** Settings, Style, Sleek (or Sleek Light). Only the time, Wi-Fi and battery on top, icons without frames, and the rest
   is your wallpaper. Your own bars come back when you pick another style.
@@ -50,7 +50,7 @@ To go back: Android Settings, Apps, Default apps, Home app.
 - **Select several:** hold an app, or Settings, Icons. Pick as many as you like, then take them off home or put them in one folder.
 - **Bars your way:** Settings, Show and hide has a switch for the top bar, the bottom bar, the time, date, battery, Wi-Fi, app name and every
   button. With the bars off, the time stays and your icons get the room.
-- **18 widgets,** from a record player and weather to a calendar, timer, checklist, world clock and Blot.
+- **16 widgets,** from a record player and weather to a calendar, timer, checklist and world clock.
 - **One tap opens.** Hold an icon for options, hold and move to rearrange or make folders.
 - **Swipe down** for notifications, **swipe up** for All apps.
 - **Controls:** internet, Bluetooth, volume, flashlight and quick settings in one place.
