@@ -269,7 +269,10 @@ def ev(js):
 
 
 def style(t):
-    ev("dem.set.open('look'),1"); time.sleep(1); ev(f"document.querySelector('[data-t={t}]').click()"); time.sleep(1); ev('dem.set.close(),1'); time.sleep(3)
+    ev("dem.set.open('look'),1"); time.sleep(1); ev(f"document.querySelector('[data-t={t}]').click()"); time.sleep(1.5)
+    ev("document.getElementById('tryk').click()"); time.sleep(1); ev('dem.set.close(),1'); time.sleep(3)          # a style is only tried until Keep
+    if ev('dem.s.t') != t:
+        check(f'{t} was kept', False, ev('dem.s.t'))
 
 
 odd = []
