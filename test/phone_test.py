@@ -236,6 +236,9 @@ for name, size, dens in (('phone', None, None), ('odin', '1080x1920', '320'), ('
         sh('wm size ' + ('1920x1080' if name == 'odin' else size)); sh('wm density ' + dens); time.sleep(8); key(HOME); time.sleep(6)
     for th, tl, bl in (('Series', 'home', 'lib'), ('Showcase', 'show', 'mosaic'), ('Lineup', 'show', 'row'), ('Gallery', 'case', 'flow'), ('Records', None, 'flow'), ('Cinema', None, 'flow'), ('Cases', None, 'flow'), ('OLED', None, None)):
         ev(f"dem.set.close();dem.theme('{th}');dem.pick(1,1,true);1"); time.sleep(5); shot(f'30-{name}-{th.lower()}')
+        if th not in ('OLED',):
+            fl = ev("(()=>{const d=document.getElementById('dev').className.split(' '),T=dem.B().T;return [d.includes('flow'),!d.includes('flowa')||!!T.jart].join()})()")
+            check(f'{name}: {th} flows together', fl == 'true,true', fl)
         if bl in ('lib', 'mosaic', 'row'):
             big = ev("(()=>{const T=dem.B().T;return Object.keys(T).filter(k=>/^[bc]:/.test(k)&&T[k]).length})()")
             check(f'{name}: {th} has its large pictures', isinstance(big, int) and big > 0, big)
