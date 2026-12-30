@@ -16,7 +16,7 @@ To go back: Android Settings, Apps, Default apps, Home app.
 
 - **Where things go:** Settings, Layouts, Screen. Preview on top, Preview below, Icons right, Icons left, Showcase, Slim bar and Icons only, or
   Automatic. Tall, square (unfolded) and wide screens each remember their own, with their own number of rows.
-- **Optimization** (the bolt on the bar) holds everything still so a game gets the power. It turns on by itself while a game is open.
+- **Optimization** (the bolt on the bar, or Settings, Fix it) has two modes. **Smooth** keeps the movements that matter, **Fastest** lets nothing move at all. In both, nothing is drawn while you rest. It turns on by itself while a game is open, and **Make room for games** then asks Android to close other apps waiting in the background. Games, emulators, your music and what you opened in the last half hour are left alone, and you can switch it off.
 - **Upright phones:** the preview on top, a tall grid of icons below, room left for the camera hole.
 - **Handhelds, tablets and sideways phones:** the preview beside the icons, on the side you like.
 - Turning it re-lays everything, and turning it back puts your layout back.
@@ -30,6 +30,12 @@ To go back: Android Settings, Apps, Default apps, Home app.
 - **Spinning CD**: Settings, Layouts, for the preview. A large CD stands in space, and flips over and spins each time you pick something else.
 - **Series**: laid out like a modern game console. The preview has your name, shortcuts, a row of tiles and four cards: browse your games, keep playing, music, and one that picks something for you. Your icons become a library with a tab for every folder. L and R change tabs.
 - **White and Black**, and Red, Blue, Yellow and Pink in Settings, Colors, follow the real 3DS menu closely: soft top bar with a blue signal and battery, a tray set into the page, thick corner brackets that move a little, and folders that show their first letter.
+- **Dock**: up to seven apps at the bottom. Choose them and their order, their size and shape, and one of nine backdrops, in Settings, Layouts, Dock.
+- **Flow together**: one background runs behind the preview and the icons, and only whole columns are shown. Settings, Layouts, Screen turns it off.
+- **Your wallpaper behind the preview**: for Showcase, Cover, Spinning CD, Shelf and Console home, in Settings, Layouts.
+- **40 color sets** in Settings, Colors.
+- **Start animation and sound**: signs build a poster of DEM//OS and a voice says the name. Any touch skips it. It stays quiet while music is playing. Settings, Text and sound turns the sound off.
+- **Search over every app you have**, on your home or not. It forgives a wrong letter.
 - **Showcase, Lineup and Gallery**: three styles built around your games. The title screen or picture of the game you are on fills the preview, with its logo and how long you played. Below are large tiles, one line, or covers standing in a row, and a dock with five apps. Settings, Layouts mixes them any way you like, also with every other style. Settings, Games gets title screens and logos from the free libretro collection and Switch banners from Nintendo's store, only when you ask for them.
 - **Your own pictures**: hold an app, game or folder and choose Change picture. Give it another icon, a plain tile in a color, or a picture of its own for the preview.
 - **OLED**: Settings, Style, OLED. As much of the screen as possible is pure black, where an OLED screen is switched off. App icons
@@ -78,3 +84,7 @@ Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0. Game cover
 Not made by or connected to AYN, Samsung, Nintendo or Spotify.
 
 Made by [DEM](https://dem-world.github.io/DEM/). [Instagram](https://www.instagram.com/dr.dem_/), [Ko-fi](https://ko-fi.com/drdem)
+
+## Sound
+
+The start sound uses effects from [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) and instruments from [VCSL](https://github.com/sgossner/VCSL) and [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE) by Versilian Studios, all in the public domain (CC0).

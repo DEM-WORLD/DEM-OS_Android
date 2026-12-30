@@ -118,6 +118,12 @@ final class Bridge {
         return s;
     }
 
+    /** Is anything playing right now? The start sound stays quiet then. */
+    @JavascriptInterface
+    public boolean busy() {
+        try { return Hub.app.getSystemService(android.media.AudioManager.class).isMusicActive(); } catch (Exception e) { return false; }
+    }
+
     @JavascriptInterface
     public String version() {
         try { return Hub.app.getPackageManager().getPackageInfo(Hub.app.getPackageName(), 0).versionName; } catch (PackageManager.NameNotFoundException e) { return ""; }
@@ -143,10 +149,14 @@ final class Bridge {
     @JavascriptInterface
     public void lean(boolean v) { Hub.lean(v); }
 
+    /** Closes what only waits in the background, so that a game has the memory. keep: apps that stay, whatever happens. */
+    @JavascriptInterface
+    public void room(String keep) { Room.make(keep); }
+
     @JavascriptInterface
     public String power() {
         android.os.PowerManager p = Hub.app.getSystemService(android.os.PowerManager.class);
-        try { return new JSONObject().put("saver", p.isPowerSaveMode()).put("heat", p.getCurrentThermalStatus()).toString(); } catch (org.json.JSONException e) { return "{}"; }
+        try { return new JSONObject().put("saver", p.isPowerSaveMode()).put("heat", p.getCurrentThermalStatus()).put("free", Room.mem()[0]).put("total", Room.mem()[1]).toString(); } catch (org.json.JSONException e) { return "{}"; }
     }
 
     // ---- your own games
